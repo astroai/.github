@@ -9,6 +9,7 @@ We focus on practical bottlenecks in survey science and astrophysics: reading as
 ### Core Libraries, FITS I/O & Processing
 
 * **[torchfits](https://github.com/astroai/torchfits)** ([docs](https://astroai.github.io/torchfits)) — High-performance, PyTorch-native FITS I/O powered by a multi-threaded C++ engine. Reads and writes images, compressed HDUs, and tables directly as tensors, arrow compatibility, with built-in dataset loaders, ready for streaming large catalogs and cutouts into training loops.
+* **[torchgaiaxp](https://github.com/astroai/torchgaiaxp)** ([PyPI](https://pypi.org/project/torchgaiaxp/)) — PyTorch-native, batched, and differentiable Gaia BP/RP (XP) continuous spectra and synthetic photometry with GaiaXPy 2.2+ parity and DR4 readiness across CPU, CUDA, and MPS.
 * **[torchsky](https://github.com/astroai/torchsky)** — Torch-native astronomy stack for survey-scale differentiable model of the sky: coordinates, spherical geometry, catalog indexing, mapmaking,  and joint modelling of sky observations.
 * **[torchregress](https://github.com/astroai/torchregress)** — PyTorch library for regression, uncertainty quantification, especially suited for real, difficult regression problems. Not specific to astro data.
 * **[xmatcher](https://github.com/astroai/xmatcher)** — Catalogue crossmatching from local sky regions to distributed full-sky matching.
