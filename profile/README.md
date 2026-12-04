@@ -1,30 +1,35 @@
 # astroai
 
-Code, models, and runtime tooling for machine learning on astronomical data. 
+Code, models, and runtime tooling for machine learning on astronomical data.
 
-We focus on practical bottlenecks in survey science and astrophysics: reading astro data directly into GPU tensors, differentiable data-driven sky modelling, computing pixel-level weight maps, quantifying model uncertainties properly, and running reproducible, multi-node agentic workflows on the [CANFAR Science Platform](https://www.canfar.net/).
+We work on practical challenges in survey science and astrophysics: reading astronomical data into tensors, differentiable sky modelling, pixel-level weight maps, uncertainty quantification, and reproducible workflows on the [CANFAR Science Platform](https://www.canfar.net/).
 
 ---
 
-### Core Libraries, FITS I/O & Processing
+### Core libraries and data processing
 
-* **[torchfits](https://github.com/astroai/torchfits)** ([docs](https://astroai.github.io/torchfits)) — High-performance, PyTorch-native FITS I/O powered by a multi-threaded C++ engine. Reads and writes images, compressed HDUs, and tables directly as tensors, arrow compatibility, with built-in dataset loaders, ready for streaming large catalogs and cutouts into training loops.
-* **[torchgaiaxp](https://github.com/astroai/torchgaiaxp)** ([PyPI](https://pypi.org/project/torchgaiaxp/)) — PyTorch-native, batched, and differentiable Gaia BP/RP (XP) continuous spectra and synthetic photometry with GaiaXPy 2.2+ parity and DR4 readiness across CPU, CUDA, and MPS.
-* **[torchsky](https://github.com/astroai/torchsky)** — Torch-native astronomy stack for survey-scale differentiable model of the sky: coordinates, spherical geometry, catalog indexing, mapmaking,  and joint modelling of sky observations.
-* **[torchregress](https://github.com/astroai/torchregress)** — PyTorch library for regression, uncertainty quantification, especially suited for real, difficult regression problems. Not specific to astro data.
-* **[xmatcher](https://github.com/astroai/xmatcher)** — Catalogue crossmatching from local sky regions to distributed full-sky matching.
-* **[weightmask](https://github.com/astroai/weightmask)** — Fast generation of per-pixel weight, mask (cosmics, streaks, saturation, bad pixels), inverse-variance maps for astronomical images.
+* **[torchfits](https://github.com/astroai/torchfits)** ([docs](https://astroai.github.io/torchfits/)) — Read and write FITS images and tables as PyTorch tensors or Arrow tables, with cutouts and dataset loaders.
+* **[torchsky](https://github.com/astroai/torchsky)** — Sky coordinates, WCS, HEALPix, catalogue matching, and mapmaking as PyTorch tensor operations.
+* **[torchgaiaxp](https://github.com/astroai/torchgaiaxp)** — Calibrate Gaia DR3 and DR4 BP/RP spectra and generate synthetic photometry in PyTorch, with DR4 epoch modelling.
+* **[torchregress](https://github.com/astroai/torchregress)** — Regression losses, metrics, and calibration tools for uncertainty, robustness, and conformal prediction in PyTorch.
+* **[weightmask](https://github.com/astroai/weightmask)** — Generate pixel weights, quality masks, inverse-variance maps, and sky estimates from FITS images.
+* **[xmatcher](https://github.com/astroai/xmatcher)** — Crossmatch local and remote astronomical catalogues, from a single machine to distributed full-sky surveys.
 
-### CANFAR Science Platform & Workbench
+### CANFAR Science Platform and workbench
 
-* **[canfar-lab](https://github.com/astroai/canfar-lab)** — In-session workbench CLI for the CANFAR Science Platform. Manages reproducible project environments, resume/save work, autoscaling distributed Ray clusters, and coding agent setups from a single interface.
-* **[canfar-containers](https://github.com/astroai/canfar-containers)** — Lean, pre-configured session images (`images.canfar.net/astroai/*`) for astronomy and ML development on CANFAR.
-* **[canfar-skills](https://github.com/astroai/canfar-skills)** — Agent skills and automated scientific workflows tuned for the CANFAR ecosystem (Now integrated into the [canfar python client](https://github.com/opencadc/canfar/tree/main/skills/canfar))
+* **[canfar-lab](https://github.com/astroai/canfar-lab)** — Manage project environments, save and resume work, run Ray clusters, and set up agents inside CANFAR sessions.
+* **[canfar-containers](https://github.com/astroai/canfar-containers)** — CANFAR session images for astronomy, spectroscopy, interactive development, and distributed computing.
+* **[canfar-skills](https://github.com/astroai/canfar-skills)** — Agent skills for working with CANFAR sessions, storage, data, and platform tools.
 
-### Survey Models & Representation Learning
+### Survey models and representation learning
 
 * **[ssl-unions](https://github.com/astroai/ssl-unions)** — Self-supervised representation learning and similarity search for galaxies in the UNIONS survey.
-* **[starnet](https://github.com/astroai/starnet)** — Convolutional neural networks and notebooks for extracting stellar parameters and features from spectra (e.g., SDSS APOGEE).
+* **[starnet](https://github.com/astroai/starnet)** — Deep learning to predict stellar parameters from spectra.
+* **[cycle-starnet](https://github.com/astroai/Cycle_SN)** — Generative learning and domain transfer between stellar spectra.
+* **[starnet-ssl](https://github.com/astroai/StarNet_SS)** — Self-supervised learning of stellar parameters and chemical abundances from spectra.
+* **[masked-stellar-autoencoder](https://github.com/astroai/masked-stellar-autoencoder)** — Masked autoencoding of Gaia spectra and photometry for stellar parameter prediction.
+* **[starunlink](https://github.com/astroai/StarUnLink)** — Detect and remove satellite contamination in stellar spectra.
+* **[dancecam](https://github.com/astroai/DanceCam.github.io)** — Project website for wide-field atmospheric correction and image reconstruction.
 
 ---
-There are many updates to come, stay tuned!
+Visit [astroai.github.io](https://astroai.github.io/) for our research, team, and open projects.
